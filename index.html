@@ -67,10 +67,7 @@
 <a class="skip-link" href="#main">Vai al contenuto</a>
 
 <div id="introOverlay" role="presentation">
-  <svg class="intro-mark" viewBox="0 0 20 23" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path class="intro-shield" d="M10 1L18 4.2V10.5C18 15.5 14.7 19.7 10 21.5C5.3 19.7 2 15.5 2 10.5V4.2L10 1Z"/>
-    <path class="intro-mono" d="M10 5.5V16.5M6.5 9H13.5"/>
-  </svg>
+  <img class="intro-mark" src="assets/img/crest-mark.svg" alt="" width="96" height="128">
   <span class="intro-word">The Crest Guild</span>
   <span class="intro-rule" aria-hidden="true"></span>
   <button type="button" class="intro-skip" id="introSkip">Salta</button>
@@ -81,8 +78,7 @@
   if (!ov) return;
   var skipBtn = document.getElementById('introSkip');
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isNarrow = window.matchMedia('(max-width:900px)').matches;
-  var seen = false;
+    var seen = false;
   var done = false;
   try { seen = sessionStorage.getItem('crest_intro_seen') === '1'; } catch (e) {}
 
@@ -101,7 +97,7 @@
     }
   }
 
-  if (prefersReduced || isNarrow || seen) {
+  if (prefersReduced || seen) {
     finish();
     return;
   }
@@ -110,7 +106,7 @@
   ov.addEventListener('click', finish);
   if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); finish(); });
   document.addEventListener('keydown', onKey);
-  setTimeout(finish, 3200);
+  setTimeout(finish, 2500);
 })();
 </script>
 
@@ -165,16 +161,16 @@
   <div class="hero-v2-bg" aria-hidden="true">
     <div class="hero-v2-grid"></div>
     <div class="ridge-layer ridge-back">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,290 1440,260 1440,400" fill="#1B1E25"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,290 1440,260 1440,400" fill="#1B1E25"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,300 1440,320 1440,400" fill="#1B1E25"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,300 1440,320 1440,400" fill="#1B1E25"/></svg>
     </div>
     <div class="ridge-layer ridge-mid">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,220 1440,260 1440,400" fill="#20242C"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,220 1440,260 1440,400" fill="#20242C"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,240 1440,300 1440,400" fill="#20242C"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,240 1440,300 1440,400" fill="#20242C"/></svg>
     </div>
     <div class="ridge-layer ridge-front">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,280 1440,400" fill="#14161B" stroke="rgba(92,134,168,0.25)" stroke-width="1"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,280 1440,400" fill="#14161B" stroke="rgba(92,134,168,0.25)" stroke-width="1"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340 1440,400" fill="#14161B"/><polyline points="0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340" fill="none" stroke="rgba(180,154,97,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340 1440,400" fill="#14161B"/><polyline points="0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340" fill="none" stroke="rgba(180,154,97,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
     </div>
   </div>
   <div class="hero-v2-overlay" aria-hidden="true"></div>
