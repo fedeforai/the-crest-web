@@ -41,16 +41,19 @@ Vercel/dominio: [`docs/SETUP-VERCEL-DOMAIN.md`](docs/SETUP-VERCEL-DOMAIN.md)
 
 ## Brand assets (`assets/img/`)
 
-Sorgenti vettoriali (SVG, monogramma in Cormorant Garamond convertito in tracciati):
+Tutto deriva dal logo ufficiale (scudo C·T con fascia oro e montagna), vettorializzato.
+Oro logo `#B49A61` · Onyx `#0B0B0C` · Avorio `#F3EFE6` · Logotipo: Cormorant Garamond Medium spaziato.
 
-- `crest-mark.svg` (avorio, fondi scuri) · `crest-mark-dark.svg` (inchiostro, fondi chiari) · `crest-mark-gold.svg` · `crest-mark-wire.svg`
-- `logo-lockup.svg` / `logo-lockup-dark.svg` (orizzontale) · `logo-full.svg` / `logo-full-white.svg` (verticale)
-- `logo-wordmark.svg` / `logo-wordmark-plain.svg` / `logo-wordmark-dark.svg`
-- `favicon.svg` (versione semplificata per 16–48 px) + `/favicon.ico` (16/32/48)
-- Icone app: `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` → `site.webmanifest`
-- Social: `og-image.png` (1200×630)
-
-I PNG con i nomi storici (`crest-mark*.png`, `logo-*.png`, `lockup-crisp-*.png`) sono rigenerati dagli stessi SVG.
+| Uso | File |
+|---|---|
+| Stemma oro (fondi scuri) | `crest-mark.svg` / `crest-mark.png` |
+| Stemma badge: scudo nero + oro (fondi chiari) | `crest-mark-badge.svg` / `crest-mark-dark.png` |
+| Stemma monocromo nero / avorio | `crest-mark-dark.svg` · `crest-mark-ivory.svg` / `crest-mark-black.png` · `crest-mark-white.png` |
+| Logo completo (stemma + scritta + stella) | `logo-full.svg` (oro) · `logo-full-dark.svg` · `logo-full-ivory.svg` · `logo-full-onyx.svg` (con fondo) |
+| Logo orizzontale | `logo-lockup.svg` · `logo-lockup-dark.svg` · `logo-lockup-ivory.svg` |
+| Solo scritta | `logo-wordmark.svg` · `logo-wordmark-dark.svg` · `logo-wordmark-ivory.svg` |
+| Favicon / icone app | `favicon.svg`, `/favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` |
+| Anteprima social | `og-image.png` (1200×630) |
 
 ## Deploy
 
