@@ -39,6 +39,19 @@ Vercel/dominio: [`docs/SETUP-VERCEL-DOMAIN.md`](docs/SETUP-VERCEL-DOMAIN.md)
 - `assets/site.js` — reveal, mobile nav, external links
 - `assets/style-guild.css` — design system
 
+## Brand assets (`assets/img/`)
+
+Sorgenti vettoriali (SVG, monogramma in Cormorant Garamond convertito in tracciati):
+
+- `crest-mark.svg` (avorio, fondi scuri) · `crest-mark-dark.svg` (inchiostro, fondi chiari) · `crest-mark-gold.svg` · `crest-mark-wire.svg`
+- `logo-lockup.svg` / `logo-lockup-dark.svg` (orizzontale) · `logo-full.svg` / `logo-full-white.svg` (verticale)
+- `logo-wordmark.svg` / `logo-wordmark-plain.svg` / `logo-wordmark-dark.svg`
+- `favicon.svg` (versione semplificata per 16–48 px) + `/favicon.ico` (16/32/48)
+- Icone app: `apple-touch-icon.png` (180), `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` → `site.webmanifest`
+- Social: `og-image.png` (1200×630)
+
+I PNG con i nomi storici (`crest-mark*.png`, `logo-*.png`, `lockup-crisp-*.png`) sono rigenerati dagli stessi SVG.
+
 ## Deploy
 
 Push su `main` → Vercel production su `the-crest-web-sbun`.
