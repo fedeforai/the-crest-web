@@ -162,7 +162,7 @@ h3,h4{
 /* Hero stays onyx in both themes: force light-on-dark ink */
 .hero-v2 .eyebrow{ color:var(--color-gold); }
 .hero-v2 h1{
-  font-size:clamp(2.6rem, 7vw, 5rem);
+  font-size:clamp(2.6rem, 5.2vw, 4.1rem);
   line-height:1.08;
   letter-spacing:-0.02em;
   font-weight:700;
@@ -567,10 +567,10 @@ body.intro-lock{ overflow:hidden; }
 
 /* ---------- glass card (hero reinforcement) ---------- */
 .hero-v2-inner{
-  display:flex; flex-wrap:wrap; align-items:flex-end;
+  display:flex; flex-wrap:wrap; align-items:center;
   gap:40px; width:100%;
 }
-.hero-v2-text{ flex:1 1 460px; max-width:640px; }
+.hero-v2-text{ flex:1 1 460px; max-width:700px; }
 .hero-v2-side{ flex:0 1 340px; display:flex; flex-direction:column; gap:14px; }
 
 .glass-card{
@@ -1788,3 +1788,33 @@ html[data-theme="dark"] .consent-banner p{ color:var(--text-on-dark-dim); }
   .brand .brand-name,
   .brand span.brand-name{ max-width:38vw; }
 }
+
+/* Consent bar on wide screens: one slim row at the bottom, never over the hero CTAs */
+@media (min-width:1233px){
+  body.consent-open{ --consent-offset: 72px; }
+  .consent-banner{
+    left:0; right:0; bottom:0;
+    width:auto; max-width:none;
+    display:flex; align-items:center; gap:24px;
+    padding:12px max(24px, calc((100vw - 1200px) / 2));
+    border-left:0; border-right:0; border-bottom:0;
+  }
+  .consent-banner p{ margin:0; }
+  .consent-banner p#consentTitle{ flex:none; }
+  .consent-banner p:not(#consentTitle){ flex:1 1 auto; }
+  .consent-banner .consent-actions{ flex:none; }
+}
+
+/* Privacy notice under lead forms */
+.form-privacy,
+.cta-band .crest-form p.form-privacy{
+  margin:4px 0 16px;
+  padding:0;
+  text-align:left;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--text-dim2, var(--text-dim));
+  max-width:60ch;
+}
+.form-privacy a{ color:inherit; text-decoration:underline; text-underline-offset:2px; }
+.form-privacy a:hover{ color:var(--color-gold); }

@@ -14,19 +14,19 @@
         },
         {
           id: 1, tag: "Rango I", label: "Base Camp", state: "done",
-          title: "Base Camp", stateLabel: "Completato",
+          title: "Base Camp", stateLabel: "Ingresso in Gilda",
           desc: "Ammissione in Gilda. Prima diagnosi onesta: quanto dipendi oggi dalla scuola, che asset hai già, dove puoi davvero iniziare a salire.",
           items: ["Colloquio d'ingresso in Gilda", "Valutazione asset attuali", "Piano di risalita personalizzato", "Accesso alla community dei maestri"]
         },
         {
           id: 2, tag: "Rango II", label: "Fondamenta", state: "current",
-          title: "Fondamenta", stateLabel: "In corso",
+          title: "Fondamenta", stateLabel: "Infrastruttura",
           desc: "Metti in piedi l'infrastruttura per poter dire sì a un cliente diretto. Senza questo, l'indipendenza resta solo un'idea.",
           items: ["P.IVA attiva", "Assicurazione professionale", "Sistema di prenotazione tuo", "Listino prezzi personale"]
         },
         {
           id: 3, tag: "Rango III", label: "Cordata", state: "locked",
-          title: "Cordata", stateLabel: "Da raggiungere",
+          title: "Cordata", stateLabel: "Doppio canale",
           desc: "Lavori ancora con la scuola, ma inizi a prendere clienti diretti in parallelo. Stessa corda, linee diverse.",
           items: ["Primi clienti diretti", "Reputazione propria (recensioni, passaparola)", "Gestione doppio canale", "Primi confronti di prezzo reali"]
         },
@@ -48,19 +48,19 @@
         },
         {
           id: 1, tag: "Rank I", label: "Base Camp", state: "done",
-          title: "Base Camp", stateLabel: "Completed",
+          title: "Base Camp", stateLabel: "Guild entry",
           desc: "Admission to the Guild. First honest assessment: how much you depend on the school today, what assets you already have, where you can realistically start climbing.",
           items: ["Guild entry interview", "Assessment of current assets", "Personalised progression plan", "Access to the instructor community"]
         },
         {
           id: 2, tag: "Rank II", label: "Foundations", state: "current",
-          title: "Foundations", stateLabel: "In progress",
+          title: "Foundations", stateLabel: "Infrastructure",
           desc: "You put in place the infrastructure to say yes to a direct client. Without it, independence stays just an idea.",
           items: ["Active business registration", "Professional insurance", "Your own booking system", "Your own price list"]
         },
         {
           id: 3, tag: "Rank III", label: "Rope Team", state: "locked",
-          title: "Rope Team", stateLabel: "Still to reach",
+          title: "Rope Team", stateLabel: "Two channels",
           desc: "You still work with the school, but start taking direct clients in parallel. Same rope, different lines.",
           items: ["First direct clients", "Your own reputation (reviews, word of mouth)", "Managing two channels", "First real pricing comparisons"]
         },
@@ -82,19 +82,19 @@
         },
         {
           id: 1, tag: "Rang I", label: "Camp de Base", state: "done",
-          title: "Camp de Base", stateLabel: "Terminé",
+          title: "Camp de Base", stateLabel: "Entrée dans la Guilde",
           desc: "Admission dans la Guilde. Premier bilan honnête : à quel point vous dépendez de l'école aujourd'hui, quels atouts vous avez déjà, où vous pouvez réellement commencer à grimper.",
           items: ["Entretien d'entrée dans la Guilde", "Évaluation des atouts actuels", "Plan de progression personnalisé", "Accès à la communauté des moniteurs"]
         },
         {
           id: 2, tag: "Rang II", label: "Fondations", state: "current",
-          title: "Fondations", stateLabel: "En cours",
+          title: "Fondations", stateLabel: "Infrastructure",
           desc: "Vous mettez en place l'infrastructure pour pouvoir dire oui à un client direct. Sans cela, l'indépendance reste une simple idée.",
           items: ["Immatriculation active", "Assurance professionnelle", "Votre propre système de réservation", "Votre propre grille tarifaire"]
         },
         {
           id: 3, tag: "Rang III", label: "Cordée", state: "locked",
-          title: "Cordée", stateLabel: "À atteindre",
+          title: "Cordée", stateLabel: "Double canal",
           desc: "Vous travaillez encore avec l'école, mais commencez à prendre des clients directs en parallèle. Même corde, voies différentes.",
           items: ["Premiers clients directs", "Votre propre réputation (avis, bouche-à-oreille)", "Gestion de deux canaux", "Premières comparaisons de prix réelles"]
         },
@@ -243,7 +243,7 @@
     left.appendChild(el('span', { className: 'eyebrow', text: r.tag }));
     left.appendChild(el('h3', { text: r.title }));
     head.appendChild(left);
-    head.appendChild(el('span', { className: 'state state-active', text: r.stateLabel }));
+    head.appendChild(el('span', { className: 'state', text: r.stateLabel }));
     detailEl.appendChild(head);
     detailEl.appendChild(el('p', { className: 'desc', text: r.desc }));
     var ul = el('ul');

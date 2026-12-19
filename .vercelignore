@@ -1,0 +1,11 @@
+# Not part of the public site
+*-preview.html
+docs/
+scripts/
+test/
+i18n/
+legal/
+README.md
+.superpowers/
+.worktrees/
+.playwright-cli/
