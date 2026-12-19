@@ -9,7 +9,7 @@ html[data-theme="dark"]{
   /* Core palette */
   --color-onyx: #0B0B0C;
   --color-parchment: #F3EFE6;
-  --color-gold: #C6A15B;
+  --color-gold: #B49A61;  /* = logo gold */
   --color-slate: #3A3833;
 
   --color-warning: #C98A2E;

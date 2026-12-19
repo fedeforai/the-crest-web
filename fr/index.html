@@ -4,24 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Crest Guild · De moniteur de ski à indépendant, un rang à la fois</title>
-<meta name="description" content="Parcours à 5 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
+<meta name="description" content="Parcours à 4 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
 <link rel="canonical" href="https://www.thecrestguild.com/fr/index.html">
 <link rel="alternate" hreflang="it" href="https://www.thecrestguild.com/index.html">
 <link rel="alternate" hreflang="en" href="https://www.thecrestguild.com/en/index.html">
 <link rel="alternate" hreflang="fr" href="https://www.thecrestguild.com/fr/index.html">
 <link rel="alternate" hreflang="x-default" href="https://www.thecrestguild.com/index.html">
 <meta property="og:title" content="The Crest Guild · De moniteur de ski à indépendant">
-<meta property="og:description" content="Parcours à 5 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
+<meta property="og:description" content="Parcours à 4 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
 <meta property="og:url" content="https://www.thecrestguild.com/fr/index.html">
-<meta property="og:image" content="https://www.thecrestguild.com/assets/img/crest-mark.png">
+<meta property="og:image" content="https://www.thecrestguild.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Crest Guild">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Crest Guild · De moniteur de ski à indépendant">
-<meta name="twitter:description" content="Parcours à 5 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
-<meta name="twitter:image" content="https://www.thecrestguild.com/assets/img/crest-mark.png">
-<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<meta name="twitter:description" content="Parcours à 4 rangs pour moniteurs de ski : de l'école à l'indépendance, avec checklists concrètes, quiz et mentorat dans la Guilde.">
+<meta name="twitter:image" content="https://www.thecrestguild.com/assets/img/og-image.png">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#0B0B0C">
 <script>
 (function(){document.documentElement.classList.add('js');try{var t=localStorage.getItem('crest_theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);else document.documentElement.setAttribute('data-theme','dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
 </script>
@@ -39,7 +45,7 @@
       "@type": "Organization",
       "name": "The Crest Guild",
       "url": "https://www.thecrestguild.com/",
-      "logo": "https://www.thecrestguild.com/assets/img/crest-mark.png",
+      "logo": "https://www.thecrestguild.com/assets/img/icon-512.png",
       "parentOrganization": {
         "@type": "Organization",
         "name": "ArmoFlow Ltd",
@@ -61,10 +67,7 @@
 <a class="skip-link" href="#main">Aller au contenu</a>
 
 <div id="introOverlay" role="presentation">
-  <svg class="intro-mark" viewBox="0 0 20 23" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path class="intro-shield" d="M10 1L18 4.2V10.5C18 15.5 14.7 19.7 10 21.5C5.3 19.7 2 15.5 2 10.5V4.2L10 1Z"/>
-    <path class="intro-mono" d="M10 5.5V16.5M6.5 9H13.5"/>
-  </svg>
+  <img class="intro-mark" src="../assets/img/crest-mark.svg" alt="" width="96" height="128">
   <span class="intro-word">The Crest Guild</span>
   <span class="intro-rule" aria-hidden="true"></span>
   <button type="button" class="intro-skip" id="introSkip">Passer</button>
@@ -75,8 +78,7 @@
   if (!ov) return;
   var skipBtn = document.getElementById('introSkip');
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var isNarrow = window.matchMedia('(max-width:900px)').matches;
-  var seen = false;
+    var seen = false;
   var done = false;
   try { seen = sessionStorage.getItem('crest_intro_seen') === '1'; } catch (e) {}
 
@@ -95,7 +97,7 @@
     }
   }
 
-  if (prefersReduced || isNarrow || seen) {
+  if (prefersReduced || seen) {
     finish();
     return;
   }
@@ -104,15 +106,15 @@
   ov.addEventListener('click', finish);
   if (skipBtn) skipBtn.addEventListener('click', function(e){ e.stopPropagation(); finish(); });
   document.addEventListener('keydown', onKey);
-  setTimeout(finish, 3200);
+  setTimeout(finish, 2500);
 })();
 </script>
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="index.html" aria-label="The Crest Guild">
-      <img class="brand-crest theme-dark-only" src="../assets/img/crest-mark-white.png" alt="" width="28" height="25">
-      <img class="brand-crest theme-light-only" src="../assets/img/crest-mark-dark.png" alt="" width="28" height="37">
+      <img class="brand-crest theme-dark-only" src="../assets/img/crest-mark.svg" alt="" width="28" height="37">
+      <img class="brand-crest theme-light-only" src="../assets/img/crest-mark-badge.svg" alt="" width="28" height="37">
       <span class="brand-name">The Crest Guild</span>
     </a>
     <nav class="navlinks" aria-label="Principale">
@@ -159,16 +161,16 @@
   <div class="hero-v2-bg" aria-hidden="true">
     <div class="hero-v2-grid"></div>
     <div class="ridge-layer ridge-back">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,290 1440,260 1440,400" fill="#1B1E25"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,290 1440,260 1440,400" fill="#1B1E25"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,300 1440,320 1440,400" fill="#1B1E25"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,320 140,220 300,300 480,160 660,270 840,140 1020,260 1200,190 1380,300 1440,320 1440,400" fill="#1B1E25"/></svg>
     </div>
     <div class="ridge-layer ridge-mid">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,220 1440,260 1440,400" fill="#20242C"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,220 1440,260 1440,400" fill="#20242C"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,240 1440,300 1440,400" fill="#20242C"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,300 180,240 360,320 560,200 760,310 960,180 1160,300 1360,240 1440,300 1440,400" fill="#20242C"/></svg>
     </div>
     <div class="ridge-layer ridge-front">
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,280 1440,400" fill="#14161B" stroke="rgba(92,134,168,0.25)" stroke-width="1"/></svg>
-      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,280 1440,400" fill="#14161B" stroke="rgba(92,134,168,0.25)" stroke-width="1"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340 1440,400" fill="#14161B"/><polyline points="0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340" fill="none" stroke="rgba(180,154,97,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><polygon points="0,400 0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340 1440,400" fill="#14161B"/><polyline points="0,340 220,280 420,340 620,250 840,330 1040,240 1240,320 1440,340" fill="none" stroke="rgba(180,154,97,0.22)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
     </div>
   </div>
   <div class="hero-v2-overlay" aria-hidden="true"></div>
@@ -178,20 +180,20 @@
       <div class="hero-v2-text">
         <span class="eyebrow opacity-0 animate-fade-up" style="animation-delay:0.1s;">Pour les moniteurs de ski qui veulent travailler à leur compte</span>
         <h1 class="opacity-0 animate-fade-up" style="animation-delay:0.25s;">Travaillez pour vos clients,<br>pas seulement pour l'<span class="accent">école</span>.</h1>
-        <p class="lede opacity-0 animate-fade-up" style="animation-delay:0.4s;">Cinq étapes concrètes : de votre première immatriculation au premier client qui
+        <p class="lede opacity-0 animate-fade-up" style="animation-delay:0.4s;">Quatre rangs concrets : de votre première immatriculation au premier client qui
           revient vers vous, pas vers l'école.</p>
         <p class="desc opacity-0 animate-fade-up" style="animation-delay:0.55s;">Faites le quiz pour voir où vous en êtes. Puis montez de rang avec une
           checklist claire. Pour le dernier rang, il faut le feu vert d'un mentor de la Guilde.</p>
         <div class="hero-v2-actions opacity-0 animate-fade-up" style="animation-delay:0.7s;">
           <a class="btn-hero btn-hero-primary" href="quiz.html" data-track="cta_click">Découvrez votre rang de départ</a>
-          <a class="btn-hero btn-hero-secondary" href="pathways.html" data-track="cta_click">Voir les 5 rangs</a>
+          <a class="btn-hero btn-hero-secondary" href="pathways.html" data-track="cta_click">Voir les 4 rangs</a>
         </div>
         <p class="hero-v2-trust opacity-0 animate-fade-up" style="animation-delay:0.85s;">Parcours autonome · Validation de la Guilde pour le rang final</p>
       </div>
 
       <div class="hero-v2-side opacity-0 animate-fade-up" style="animation-delay:0.95s;">
         <div class="glass-card rank-invite">
-          <span class="eyebrow">Parcours à 5 rangs</span>
+          <span class="eyebrow">Parcours à 4 rangs</span>
           <h2 class="rank-invite-title">Découvrez votre rang</h2>
           <p class="rank-invite-lede">Deux minutes pour voir où vous en êtes et ce qu'il vous manque pour le Sommet.</p>
 
@@ -251,7 +253,7 @@
       <article>
         <p class="eyebrow">Point de départ</p>
         <h3>À l'École</h3>
-        <p><span class="state state-pending">Hors de la Guilde</span></p>
+        <p><span class="state">Hors de la Guilde</span></p>
         <p>Vous travaillez uniquement via l'école de ski : clients, tarifs et planning décidés par d'autres. C'est le point de départ de quiconque rejoint la Guilde.</p>
         <ul>
           <li>Aucun client propre</li>
@@ -263,7 +265,7 @@
       <article>
         <p class="eyebrow">Rang I</p>
         <h3>Camp de Base</h3>
-        <p><span class="state state-active">Terminé</span></p>
+        <p><span class="state">Entrée dans la Guilde</span></p>
         <p>Admission dans la Guilde. Premier bilan honnête : à quel point vous dépendez de l'école aujourd'hui, quels atouts vous avez déjà, où vous pouvez réellement commencer à grimper.</p>
         <ul>
           <li>Entretien d'entrée dans la Guilde</li>
@@ -275,7 +277,7 @@
       <article>
         <p class="eyebrow">Rang II</p>
         <h3>Fondations</h3>
-        <p><span class="state state-active">En cours</span></p>
+        <p><span class="state">Infrastructure</span></p>
         <p>Vous mettez en place l'infrastructure pour pouvoir dire oui à un client direct. Sans cela, l'indépendance reste une simple idée.</p>
         <ul>
           <li>Immatriculation active</li>
@@ -287,7 +289,7 @@
       <article>
         <p class="eyebrow">Rang III</p>
         <h3>Cordée</h3>
-        <p><span class="state state-pending">À atteindre</span></p>
+        <p><span class="state">Double canal</span></p>
         <p>Vous travaillez encore avec l'école, mais commencez à prendre des clients directs en parallèle. Même corde, voies différentes.</p>
         <ul>
           <li>Premiers clients directs</li>
@@ -299,7 +301,7 @@
       <article>
         <p class="eyebrow">Rang IV</p>
         <h3>Sommet</h3>
-        <p><span class="state state-pending">Rang final</span></p>
+        <p><span class="state">Rang final</span></p>
         <p>Les clients directs suffisent à faire vivre l'activité. À partir d'ici, vous pouvez aussi revenir dans la Guilde comme mentor.</p>
         <ul>
           <li>Flux direct suffisant</li>
@@ -415,8 +417,8 @@
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <img class="theme-dark-only" src="../assets/img/crest-mark-white.png" alt="">
-          <img class="theme-light-only" src="../assets/img/crest-mark-dark.png" alt="">
+          <img class="theme-dark-only" src="../assets/img/crest-mark.svg" alt="" width="30" height="40">
+          <img class="theme-light-only" src="../assets/img/crest-mark-badge.svg" alt="" width="30" height="40">
           <h2>The Crest Guild</h2>
         </div>
         <p style="max-width:280px;">Pour les moniteurs de ski qui veulent sortir du seul modèle école,

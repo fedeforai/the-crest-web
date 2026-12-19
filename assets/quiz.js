@@ -67,6 +67,7 @@
         email: 'Email',
         showRank: 'Mostra il mio rango',
         invalidEmail: 'Inserisci un’email valida.',
+        privacyPre: 'Inviando accetti il trattamento dei dati secondo la ', privacyLink: 'Privacy policy', privacyPost: '. Puoi chiedere la cancellazione in qualsiasi momento.',
         thanks: 'Grazie. Ecco il tuo posizionamento.',
         yourResult: 'Il tuo risultato',
         startFrom: 'Parti da: ',
@@ -143,6 +144,7 @@
         email: 'Email',
         showRank: 'Show my rank',
         invalidEmail: 'Please enter a valid email.',
+        privacyPre: 'By submitting you agree to the processing of your data under our ', privacyLink: 'Privacy policy', privacyPost: '. You can ask for deletion at any time.',
         thanks: 'Thanks. Here is your placement.',
         yourResult: 'Your result',
         startFrom: "You're starting from: ",
@@ -219,6 +221,7 @@
         email: 'Email',
         showRank: 'Afficher mon rang',
         invalidEmail: 'Veuillez entrer un email valide.',
+        privacyPre: 'En envoyant, vous acceptez le traitement de vos données selon notre ', privacyLink: 'Politique de confidentialité', privacyPost: '. Vous pouvez demander leur suppression à tout moment.',
         thanks: 'Merci. Voici votre positionnement.',
         yourResult: 'Votre résultat',
         startFrom: 'Vous partez de : ',
@@ -410,6 +413,13 @@
     emailField.appendChild(el('label', { htmlFor: 'quizEmail', text: UI.email }));
     emailField.appendChild(el('input', { id: 'quizEmail', name: 'email', type: 'email', autocomplete: 'email', required: '' }));
     form.appendChild(emailField);
+
+    var privacyHref = (lang === 'it' ? '' : '../') + 'privacy.html';
+    form.appendChild(el('p', { className: 'form-privacy' }, [
+      UI.privacyPre,
+      el('a', { href: privacyHref, text: UI.privacyLink }),
+      UI.privacyPost
+    ]));
 
     form.appendChild(el('button', { className: 'btn btn-primary', type: 'submit', text: UI.showRank }));
     var statusEl = el('div', { className: 'form-status', id: 'quizLeadStatus', hidden: '', 'aria-live': 'polite' });

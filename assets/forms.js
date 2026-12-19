@@ -1,5 +1,40 @@
 /* The Crest Guild — Formspree helpers */
 (function () {
+  var lang = (document.documentElement.lang || 'it').slice(0, 2).toLowerCase();
+  if (lang !== 'en' && lang !== 'fr') lang = 'it';
+  var T = {
+    it: {
+      sent: 'Inviato', sending: 'Invio in corso…',
+      success: 'Richiesta inviata. Ti rispondiamo entro 48 ore.',
+      successCand: 'Candidatura inviata. Ti rispondiamo entro 48 ore lavorative.',
+      failed: 'Invio non riuscito. Riprova tra poco o scrivici di nuovo.',
+      invalidEmail: 'Inserisci un’email valida.',
+      required: 'Compila i campi obbligatori: ',
+      notConfigured: 'Form non configurato: inserisci il Form ID Formspree in assets/config.js.',
+      form: 'Candidati via form'
+    },
+    en: {
+      sent: 'Sent', sending: 'Sending…',
+      success: 'Request sent. We reply within 48 hours.',
+      successCand: 'Application sent. We reply within 48 working hours.',
+      failed: 'Sending failed. Please try again shortly.',
+      invalidEmail: 'Please enter a valid email.',
+      required: 'Please fill in the required fields: ',
+      notConfigured: 'Form not configured: add the Formspree Form ID in assets/config.js.',
+      form: 'Apply via form'
+    },
+    fr: {
+      sent: 'Envoyé', sending: 'Envoi en cours…',
+      success: 'Demande envoyée. Nous répondons sous 48 heures.',
+      successCand: 'Candidature envoyée. Nous répondons sous 48 heures ouvrées.',
+      failed: 'L’envoi a échoué. Réessayez dans un instant.',
+      invalidEmail: 'Veuillez entrer un email valide.',
+      required: 'Veuillez remplir les champs obligatoires : ',
+      notConfigured: 'Formulaire non configuré : ajoutez l’ID Formspree dans assets/config.js.',
+      form: 'Candidater via le formulaire'
+    }
+  }[lang];
+
   function endpoint(formId) {
     if (!formId || formId.indexOf('REPLACE_') === 0) return null;
     return 'https://formspree.io/f/' + formId;
@@ -13,7 +48,7 @@
     if (type === 'success') {
       var badge = document.createElement('span');
       badge.className = 'state state-active';
-      badge.textContent = 'Inviato';
+      badge.textContent = T.sent;
       el.appendChild(badge);
       el.appendChild(document.createTextNode(' ' + (message || '')));
     } else {
@@ -45,7 +80,7 @@
       setStatus(
         statusEl,
         'error',
-        'Form non configurato: inserisci il Form ID Formspree in assets/config.js.'
+        T.notConfigured
       );
       return Promise.resolve(false);
     }
@@ -59,7 +94,7 @@
       submitBtn.disabled = true;
       submitBtn.setAttribute('aria-busy', 'true');
     }
-    setStatus(statusEl, 'pending', 'Invio in corso…');
+    setStatus(statusEl, 'pending', T.sending);
 
     return fetch(url, {
       method: 'POST',
@@ -71,7 +106,7 @@
         if (typeof window.crestTrack === 'function') {
           window.crestTrack(trackName, trackParams);
         }
-        setStatus(statusEl, 'success', opts.successMessage || 'Richiesta inviata. Ti rispondiamo entro 48 ore.');
+        setStatus(statusEl, 'success', opts.successMessage || T.success);
         if (onSuccess) onSuccess(serialize(form));
         return true;
       })
@@ -79,7 +114,7 @@
         setStatus(
           statusEl,
           'error',
-          'Invio non riuscito. Riprova tra poco o scrivici di nuovo.'
+          T.failed
         );
         return false;
       })
@@ -119,14 +154,30 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var email = form.querySelector('[name="email"]');
-      if (email && !email.checkValidity()) {
-        email.setAttribute('aria-invalid', 'true');
-        setStatus(statusEl, 'error', 'Inserisci un’email valida.');
-        email.focus();
+      var invalid = [];
+      Array.prototype.forEach.call(form.querySelectorAll('[required]'), function (f) {
+        if (typeof f.value === 'string' && f.type !== 'email') f.value = f.value.trim() ? f.value : '';
+        if (!f.checkValidity()) {
+          f.setAttribute('aria-invalid', 'true');
+          invalid.push(f);
+        } else {
+          f.removeAttribute('aria-invalid');
+        }
+      });
+      if (invalid.length) {
+        var first = invalid[0];
+        if (invalid.length === 1 && first.type === 'email' && first.value) {
+          setStatus(statusEl, 'error', T.invalidEmail);
+        } else {
+          var names = invalid.map(function (f) {
+            var lab = form.querySelector('label[for="' + f.id + '"]');
+            return lab ? lab.textContent.trim() : f.name;
+          });
+          setStatus(statusEl, 'error', T.required + names.join(', ') + '.');
+        }
+        first.focus();
         return;
       }
-      if (email) email.removeAttribute('aria-invalid');
 
       window.crestSubmitFormspree({
         form: form,
@@ -135,7 +186,7 @@
         submitBtn: submitBtn,
         trackName: 'lead_submit',
         trackParams: { form_name: 'candidatura' },
-        successMessage: 'Candidatura inviata. Ti rispondiamo entro 48 ore lavorative.',
+        successMessage: T.successCand,
         onSuccess: function () {
           form.reset();
           if (rank && rankField) rankField.value = rank;
@@ -144,6 +195,13 @@
       });
     });
   };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-intent]');
+    if (!a) return;
+    var field = document.getElementById('intentField');
+    if (field) field.value = a.getAttribute('data-intent');
+  });
 
   document.addEventListener('DOMContentLoaded', function () {
     window.crestInitCandidaturaForm();
@@ -156,7 +214,7 @@
         contact.textContent = cfg.CONTACT_EMAIL;
       } else {
         contact.href = 'pathways.html#candidati';
-        contact.textContent = 'Candidati via form';
+        contact.textContent = T.form;
       }
     }
   });

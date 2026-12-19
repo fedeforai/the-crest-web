@@ -39,6 +39,22 @@ Vercel/dominio: [`docs/SETUP-VERCEL-DOMAIN.md`](docs/SETUP-VERCEL-DOMAIN.md)
 - `assets/site.js` — reveal, mobile nav, external links
 - `assets/style-guild.css` — design system
 
+## Brand assets (`assets/img/`)
+
+Tutto deriva dal logo ufficiale (scudo C·T con fascia oro e montagna), vettorializzato.
+Oro logo `#B49A61` · Onyx `#0B0B0C` · Avorio `#F3EFE6` · Logotipo: Cormorant Garamond Medium spaziato.
+
+| Uso | File |
+|---|---|
+| Stemma oro (fondi scuri) | `crest-mark.svg` / `crest-mark.png` |
+| Stemma badge: scudo nero + oro (fondi chiari) | `crest-mark-badge.svg` / `crest-mark-dark.png` |
+| Stemma monocromo nero / avorio | `crest-mark-dark.svg` · `crest-mark-ivory.svg` / `crest-mark-black.png` · `crest-mark-white.png` |
+| Logo completo (stemma + scritta + stella) | `logo-full.svg` (oro) · `logo-full-dark.svg` · `logo-full-ivory.svg` · `logo-full-onyx.svg` (con fondo) |
+| Logo orizzontale | `logo-lockup.svg` · `logo-lockup-dark.svg` · `logo-lockup-ivory.svg` |
+| Solo scritta | `logo-wordmark.svg` · `logo-wordmark-dark.svg` · `logo-wordmark-ivory.svg` |
+| Favicon / icone app | `favicon.svg`, `/favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` |
+| Anteprima social | `og-image.png` (1200×630) |
+
 ## Deploy
 
 Push su `main` → Vercel production su `the-crest-web-sbun`.
